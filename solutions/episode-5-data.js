@@ -645,7 +645,7 @@ window.DECK_DATA = {
       sectionLabelHtml: 'الأنواع الـ 4 الأساسية لمعماريات الأنظمة الموزعة <span class="badge-en badge-amber" style="margin-inline-start:6px;">قريباً في الحلقة الجاية</span>',
       columns: 4,
       cards: [
-        { icon: 'monitor', iconColor: '', titleHtml: '<span class="en">Client-Server</span>', textHtml: 'عميل بيطلب و <span class="en">Server</span> مركزي بيرد عليه وينفّذ الطلبات' },
+        { icon: 'monitor', iconColor: '', titleHtml: '<span class="en">Client-Server</span>', textHtml: 'عميل بيطلب و <span class="en">Server</span> مركزي بيرد عليه وينفذ الطلبات' },
         { icon: 'layers', iconColor: 'indigo', titleHtml: '<span class="en">Three-Tier</span>', textHtml: 'تقسيم لـ 3 طبقات واضحة واجهة ومنطق أعمال وقاعدة بيانات' },
         { icon: 'network', iconColor: 'emerald', titleHtml: '<span class="en">Peer-to-Peer</span>', textHtml: 'كل <span class="en">Node</span> متساوية تقدر تكون عميل وسيرفر في نفس الوقت' },
         { icon: 'hexagon', iconColor: 'amber', titleHtml: '<span class="en">Microservices</span>', textHtml: 'مجموعة خدمات صغيرة جداً ومستقلة بتشتغل مع بعض بمرونة عالية' },
@@ -666,7 +666,7 @@ window.DECK_DATA = {
       leadHtml: 'تطبيق عملي لمفاهيم الحلقة في سياق سلسلة التكامل مع الذكاء الاصطناعي',
       columns: 3,
       cards: [
-        { icon: 'puzzle', iconColor: '', titleHtml: '<span class="en">Components</span> مرنة مع الموديلز', textHtml: 'زي ما الـ <span class="en">DAO</span> بيبدّل الداتابيز من غير ما التطبيق يحس تغليف مزود الـ <span class="en">LLM</span> كـ <span class="en">Component</span> مستقل بيخليك تبدله في ثواني <span class="en">Replaceable</span>' },
+        { icon: 'puzzle', iconColor: '', titleHtml: '<span class="en">Components</span> مرنة مع الموديلز', textHtml: 'زي ما الـ <span class="en">DAO</span> بيبدل الداتابيز من غير ما التطبيق يحس تغليف مزود الـ <span class="en">LLM</span> كـ <span class="en">Component</span> مستقل بيخليك تبدله في ثواني <span class="en">Replaceable</span>' },
         { icon: 'plug', iconColor: 'indigo', titleHtml: '<span class="en">Services</span> و <span class="en">SOA</span> للقدرات', textHtml: 'خلي معالجة النص والبحث الدلالي والتحقق من السياسات كـ <span class="en">Services</span> مستقلة بتكلمها أي قناة عبر <span class="en">HTTP</span>' },
         { icon: 'globe', iconColor: 'emerald', titleHtml: '<span class="en">Distributed</span> للثبات والسرعة', textHtml: 'مهام الذكاء الاصطناعي تقيلة والتوزيع على <span class="en">Nodes</span> بيمنع التوقف <span class="en">Fault-Tolerant</span> ويحافظ على سرعة الرد وقت الضغط' },
       ],
