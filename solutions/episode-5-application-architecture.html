@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحلقة 5: أساليب معمارية التطبيقات | Ahmed El-Mahdi — AI Architecture - Solutions &amp; Systems</title>
+  <meta name="description" content="الحلقة الخامسة من سلسلة AI Architecture - Solutions &amp; Systems (التكامل مع الذكاء الاصطناعي) مع Ahmed El-Mahdi: شرح عملي بالعامية المصرية لأساليب معمارية التطبيقات (Approaches to Application Architecture)، الخصائص الستة للـ Component، الفرق بين Component وService، معمارية SOA، وخصائص الأنظمة الموزعة Distributed Systems." />
+  <meta name="keywords" content="Ahmed El-Mahdi, أحمد المهدي, AI Architecture - Solutions &amp; Systems, معمارية التطبيقات, Application Architecture, Approaches to Application Architecture, Component-Based Architecture, CBA, Service-Oriented Architecture, SOA, Distributed Systems, الأنظمة الموزعة, Data Access Object, DAO, Controller, Fault Tolerance, Scalability, Latency, Throughput, Enterprise AI Architecture, التكامل مع الذكاء الاصطناعي, شرح برمجة بالمصري" />
+  <meta name="author" content="Ahmed El-Mahdi" />
+  <meta http-equiv="content-language" content="ar-EG" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080d1a" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:site_name" content="AI Architecture - Solutions &amp; Systems" />
+  <meta property="og:title" content="الحلقة 5: أساليب معمارية التطبيقات | Ahmed El-Mahdi" />
+  <meta property="og:description" content="شرح عملي بالعامية المصرية مع Ahmed El-Mahdi لـ Component-Based Architecture وSOA والفرق بين Component وService وخصائص الأنظمة الموزعة Distributed Systems." />
+  <meta property="article:author" content="https://linkedin.com/in/agelmahdi" />
+  <meta property="article:section" content="Application Architecture" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:tag" content="Application Architecture" />
+  <meta property="article:tag" content="Component-Based Architecture" />
+  <meta property="article:tag" content="SOA" />
+  <meta property="article:tag" content="Distributed Systems" />
+  <meta property="article:tag" content="AI Architecture" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="الحلقة 5: أساليب معمارية التطبيقات | Ahmed El-Mahdi" />
+  <meta name="twitter:description" content="من الـ Component للـ Service للـ Distributed System: شرح عملي بالمصري مع Ahmed El-Mahdi ضمن سلسلة AI Architecture - Solutions &amp; Systems." />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly summary" />
+  <script id="deck-jsonld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "#author",
+        "name": "Ahmed El-Mahdi",
+        "alternateName": "أحمد المهدي",
+        "jobTitle": "Enterprise AI Architecture Consultant & Sovereign Advisory",
+        "description": "مستشار معمارية ذكاء اصطناعي مؤسسية وقيادة تقنية واستشارات سيادية، ومقدّم سلسلة AI Architecture - Solutions & Systems (التكامل مع الذكاء الاصطناعي) بالعامية المصرية.",
+        "url": "https://linkedin.com/in/agelmahdi",
+        "email": "mailto:agelmahdi@gmail.com",
+        "telephone": "+201558333533",
+        "sameAs": [
+          "https://linkedin.com/in/agelmahdi",
+          "https://www.credly.com/users/agelmahdi"
+        ],
+        "knowsAbout": [
+          "Enterprise AI Architecture",
+          "Application Architecture",
+          "Component-Based Architecture",
+          "Service-Oriented Architecture (SOA)",
+          "Distributed Systems",
+          "Sovereign AI Advisory",
+          "AI Systems Integration"
+        ]
+      },
+      {
+        "@type": "CreativeWorkSeries",
+        "@id": "#series",
+        "name": "سلسلة التكامل مع الذكاء الاصطناعي | AI Architecture - Solutions & Systems",
+        "inLanguage": "ar-EG",
+        "author": { "@id": "#author" }
+      },
+      {
+        "@type": ["TechArticle", "LearningResource"],
+        "@id": "#article",
+        "headline": "أساليب معمارية التطبيقات — الحلقة الخامسة من سلسلة التكامل مع الذكاء الاصطناعي",
+        "alternativeHeadline": "Approaches to Application Architecture",
+        "description": "الحلقة الخامسة مع Ahmed El-Mahdi: شرح عملي بالعامية المصرية لخصائص الـ Component الستة، الفرق بين Component وService، معمارية SOA، وخصائص الأنظمة الموزعة Distributed Systems.",
+        "abstract": "دليل تطبيقي بالعامية المصرية يربط بين أسس معمارية التطبيقات (Component-Based Architecture وSOA والأنظمة الموزعة) وبناء تطبيقات الذكاء الاصطناعي المؤسسية القابلة للتوسع والتحمل.",
+        "inLanguage": "ar-EG",
+        "educationalLevel": "Beginner to Intermediate",
+        "learningResourceType": "Interactive Presentation",
+        "audience": {
+          "@type": "EducationalAudience",
+          "audienceType": "Software Engineers, Solution Architects, AI Engineers, Tech Leads"
+        },
+        "articleSection": "Application Architecture",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@id": "#author" },
+        "publisher": { "@id": "#author" },
+        "isPartOf": { "@id": "#series" },
+        "position": 5,
+        "teaches": [
+          "توصيف معمارية المكونات (Component-Based Architecture) ومعمارية الخدمات (Service-Oriented Architecture / SOA)",
+          "شرح الخصائص الستة الأساسية لأي Component: Reusable وReplaceable وIndependent وExtensible وEncapsulated وNon-context specific",
+          "التمييز الدقيق بين الـ Component والـ Service وطريقة النشر وعدد النسخ ومستوى التركيز",
+          "فهم خصائص الأنظمة الموزعة (Distributed Systems) وتعريف الـ Node وأنواع المعماريات الأربعة: Client-Server وThree-Tier وPeer-to-Peer وMicroservices",
+          "تطبيق مبادئ المعمارية المرنة عند تكامل نماذج الذكاء الاصطناعي (LLMs) داخل الأنظمة الحقيقية"
+        ],
+        "about": [
+          { "@type": "Thing", "name": "Application Architecture" },
+          { "@type": "Thing", "name": "Component-Based Architecture" },
+          { "@type": "Thing", "name": "Service-Oriented Architecture (SOA)" },
+          { "@type": "Thing", "name": "Distributed Systems" },
+          { "@type": "Thing", "name": "Enterprise AI Architecture" }
+        ],
+        "mentions": [
+          { "@type": "Thing", "name": "HTTP" },
+          { "@type": "Thing", "name": "Data Access Object (DAO)" },
+          { "@type": "Thing", "name": "PostgreSQL" },
+          { "@type": "Thing", "name": "MongoDB" },
+          { "@type": "Thing", "name": "Oracle DB" },
+          { "@type": "Thing", "name": "Client-Server" },
+          { "@type": "Thing", "name": "Three-Tier Architecture" },
+          { "@type": "Thing", "name": "Peer-to-Peer" },
+          { "@type": "Thing", "name": "Microservices" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ahmed El-Mahdi Portfolio", "item": "../index.html?tab=chat" },
+          { "@type": "ListItem", "position": 2, "name": "AI Architecture - Solutions & Systems" },
+          { "@type": "ListItem", "position": 3, "name": "الحلقة 5: أساليب معمارية التطبيقات" }
+        ]
+      },
+      {
+        "@type": "DefinedTermSet",
+        "@id": "#glossary",
+        "name": "مصطلحات معمارية التطبيقات الأساسية",
+        "inLanguage": "ar-EG",
+        "hasDefinedTerm": [
+          { "@type": "DefinedTerm", "name": "Component", "alternateName": "المكوّن", "description": "وحدة فردية من وظيفة مُغلّفة (Encapsulated Functionality) تعمل كجزء من تطبيق بالتعاون مع مكونات أخرى وتتميز بـ 6 خصائص: Reusable وReplaceable وIndependent وExtensible وEncapsulated وNon-context specific." },
+          { "@type": "DefinedTerm", "name": "API as a Component", "alternateName": "واجهة برمجية كمكوّن", "description": "واجهة برمجة تطبيقات مُغلّفة لإعادة الاستخدام عبر عدة أنظمة، مثل Open-Source API يربط النظام بقاعدة بيانات." },
+          { "@type": "DefinedTerm", "name": "Data Access Object (DAO)", "alternateName": "واجهة الوصول للبيانات", "description": "مكوّن يمثل الواجهة بين التطبيق وقاعدة البيانات يتيح تبديل قاعدة البيانات دون أن يشعر التطبيق أو يتغير كوده." },
+          { "@type": "DefinedTerm", "name": "Controller", "alternateName": "المتحكم", "description": "مكوّن يحدد أي Component يُستدعى عند حدوث Event ويتحكم في سريان البيانات بين مكوّنين." },
+          { "@type": "DefinedTerm", "name": "Component-Based Architecture (CBA)", "alternateName": "معمارية المكونات", "description": "أسلوب معماري يركز على تفكيك التصميم إلى مكونات منطقية مستقلة مترابطة بشكل خفيف بمستوى تجريد أعلى من OOD." },
+          { "@type": "DefinedTerm", "name": "Service", "alternateName": "الخدمة", "description": "وحدة وظيفية تركز على احتياج بيزنس محدد وتُبنى من Components وتُنشر بشكل مستقل ولها نسخة واحدة فريدة تعمل باستمرار وتخدم عدة أنظمة." },
+          { "@type": "DefinedTerm", "name": "Service-Oriented Architecture (SOA)", "alternateName": "معمارية موجهة للخدمات", "description": "معمارية تتواصل فيها خدمات مترابطة بشكل خفيف عبر بروتوكول اتصال على الشبكة مثل HTTP." },
+          { "@type": "DefinedTerm", "name": "Distributed System", "alternateName": "النظام الموزع", "description": "نظام يضم عدة خدمات على أجهزة مختلفة تنسق بتبادل الرسائل عبر بروتوكول مثل HTTP ويبدو للمستخدم النهائي كنظام واحد متماسك." },
+          { "@type": "DefinedTerm", "name": "Node", "alternateName": "العقدة", "description": "أي جهاز على الشبكة يمكنه التعرف على البيانات ومعالجتها وإرسالها إلى Nodes أخرى." },
+          { "@type": "DefinedTerm", "name": "Fault Tolerance", "alternateName": "تحمل الأعطال", "description": "خاصية في الأنظمة الموزعة تسمح باستمرار عمل النظام وتعديله أثناء التشغيل حتى لو تعطلت Node أو Service." },
+          { "@type": "DefinedTerm", "name": "Scalability & Heterogeneity", "alternateName": "قابلية التوسع وتنوع البيئات", "description": "استيعاب زيادة المستخدمين بإضافة أجهزة مع دعم هاردوير وأنظمة تشغيل ولغات برمجة مختلفة." },
+          { "@type": "DefinedTerm", "name": "Latency vs Throughput", "alternateName": "زمن الاستجابة والإنتاجية", "description": "الـ Latency هو زمن انتظار الرد الواحد (الأفضل أن يقل)، والـ Throughput هو عدد الطلبات المكتملة في الثانية (الأفضل أن يزيد)." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "inLanguage": "ar-EG",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "من هو Ahmed El-Mahdi (أحمد المهدي) وما هي سلسلة AI Architecture - Solutions & Systems؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ahmed El-Mahdi مستشار في معمارية الذكاء الاصطناعي المؤسسية والقيادة التقنية والاستشارات السيادية (Enterprise AI Architecture Consultations, Leadership & Sovereign Advisory)، ويقدّم سلسلة التكامل مع الذكاء الاصطناعي بالعامية المصرية." }
+          },
+          {
+            "@type": "Question",
+            "name": "يعني إيه Component في معمارية التطبيقات؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "الـ Component هو وحدة فردية من وظيفة مُغلّفة تعمل كجزء من تطبيق بالتعاون مع Components أخرى، ويفكك النظام لأجزاء مستقلة وسهلة الصيانة." }
+          },
+          {
+            "@type": "Question",
+            "name": "إيه هي الخصائص الستة للـ Component المتصمم صح؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "قابل لإعادة الاستخدام (Reusable)، قابل للاستبدال (Replaceable)، مستقل (Independent)، قابل للتوسع (Extensible)، مُغلّف (Encapsulated)، وغير مرتبط بسياق معين (Non-context specific)." }
+          },
+          {
+            "@type": "Question",
+            "name": "إيه الفرق الأساسي بين الـ Component والـ Service؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "الـ Component يُنشر كجزء من التطبيق ويتكون من Objects، أما الـ Service فتُركّز على احتياج بيزنس، وتُبنى من Components، وتُنشر بشكل مستقل، ولها نسخة واحدة فريدة تعمل باستمرار وتخدم عدة أنظمة." }
+          },
+          {
+            "@type": "Question",
+            "name": "يعني إيه Service-Oriented Architecture (SOA)؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "هي معمارية تعتمد على خدمات مترابطة بشكل خفيف (Loosely Coupled) تتواصل مع بعضها عبر بروتوكول اتصال على الشبكة مثل HTTP، وتدعم بناء الأنظمة الموزعة." }
+          },
+          {
+            "@type": "Question",
+            "name": "إيه هي خصائص الأنظمة الموزعة (Distributed Systems)؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "مشاركة الموارد، تحمل الأعطال (Fault Tolerance)، التوازي لتقليل الـ Latency وزيادة الـ Throughput، القابلية للتوسع (Scalability)، ودعم أجهزة وأنظمة تشغيل ولغات برمجة مختلفة (Heterogeneity)، بينما تبدو للمستخدم كنظام واحد متماسك." }
+          },
+          {
+            "@type": "Question",
+            "name": "إزاي المعمارية دي بتفيد في مشاريع الذكاء الاصطناعي (AI Integration)؟",
+            "acceptedAnswer": { "@type": "Answer", "text": "تغليف مزوّد الـ LLM كـ Component مستقل يتيح تبديله بسهولة مثل الـ DAO، وتشغيل قدرات البحث والذاكرة والمعالجة كـ Services مستقلة عبر HTTP يتيح إعادة استخدامها، والتوزيع على Distributed System يحافظ على الثبات والسرعة." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- محتوى الحلقة الفرعي: الهيدر والفوتر والأجزاء الثابتة تُحقن تلقائياً من master.js -->
+  <main class="stage">
+    <div class="deck" id="deck">
+      <!-- محتوى دلالي ثابت لمحركات البحث ومحركات الذكاء الاصطناعي (SEO & GEO) يُستبدل تلقائياً بالعرض التفاعلي عند تشغيل JavaScript -->
+      <article class="slide active" aria-label="ملخص الحلقة الخامسة أساليب معمارية التطبيقات">
+        <h1>الحلقة الخامسة: أساليب معمارية التطبيقات (Approaches to Application Architecture)</h1>
+        <p>شرح عملي بالعامية المصرية ضمن سلسلة التكامل مع الذكاء الاصطناعي يغطي معمارية المكونات (Component-Based Architecture)، ومعمارية الخدمات (Service-Oriented Architecture / SOA)، والفرق بين الـ Component والـ Service، وخصائص الأنظمة الموزعة (Distributed Systems).</p>
+        <section>
+          <h2>الخصائص الستة لأي Component</h2>
+          <ul>
+            <li>Reusable — قابل لإعادة الاستخدام في تطبيقات مختلفة.</li>
+            <li>Replaceable — قابل للاستبدال بسهولة بمكوّن آخر.</li>
+            <li>Independent — مستقل بلا اعتماديات على مكونات أخرى.</li>
+            <li>Extensible — قابل للتوسع دون تعديل المكونات الأخرى.</li>
+            <li>Encapsulated — مُغلّف يخفي بياناته وتفاصيل التنفيذ الداخلية.</li>
+            <li>Non-context specific — غير مرتبط بسياق معين ويعمل في بيئات مختلفة.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>الفرق بين Component وService</h2>
+          <table>
+            <thead><tr><th>وجه المقارنة</th><th>Component</th><th>Service</th></tr></thead>
+            <tbody>
+              <tr><td>التركيز</td><td>وحدة وظيفية تقنية أو منطقية</td><td>حل لاحتياج بيزنس (Business Need)</td></tr>
+              <tr><td>النشر</td><td>جزء من التطبيق</td><td>مستقلة (Deployed Independently)</td></tr>
+              <tr><td>النسخ</td><td>نسخة داخل كل تطبيق</td><td>نسخة واحدة فريدة تعمل باستمرار وتخدم عدة أنظمة</td></tr>
+              <tr><td>البناء</td><td>يتكون من Objects</td><td>تتكون من Components</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>SOA والأنظمة الموزعة (Distributed Systems)</h2>
+          <p>في معمارية SOA تتواصل خدمات مترابطة بشكل خفيف عبر بروتوكول اتصال مثل HTTP. الأنظمة الموزعة تشغّل عدة خدمات على أجهزة مختلفة وتبدو للمستخدم النهائي كنظام واحد متماسك، وتتميز بمشاركة الموارد وتحمل الأعطال (Fault Tolerance) والتوازي (Latency أقل وThroughput أعلى) والقابلية للتوسع (Scalability) وتنوع البيئات (Heterogeneity). أما الـ Node فهي أي جهاز على الشبكة يتعرف على البيانات ويعالجها ويرسلها إلى Nodes أخرى. الأنواع الأساسية الأربعة: Client-Server وThree-Tier وPeer-to-Peer وMicroservices.</p>
+        </section>
+        <section>
+          <h2>عن المؤلف</h2>
+          <p><strong>Ahmed El-Mahdi (أحمد المهدي)</strong> — Enterprise AI Architecture Consultations, Leadership &amp; Sovereign Advisory. مقدّم سلسلة <strong>AI Architecture - Solutions &amp; Systems</strong> (التكامل مع الذكاء الاصطناعي) بالعامية المصرية. تواصل عبر <a href="https://linkedin.com/in/agelmahdi">LinkedIn</a> أو <a href="https://www.credly.com/users/agelmahdi">Credly</a> أو <a href="mailto:agelmahdi@gmail.com">agelmahdi@gmail.com</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script src="episode-5-data.js"></script>
+  <script src="master.js"></script>
+</body>
+</html>

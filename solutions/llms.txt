@@ -1,0 +1,36 @@
+# AI Architecture - Solutions & Systems | سلسلة التكامل مع الذكاء الاصطناعي
+
+> سلسلة تعليمية تطبيقية بالعامية المصرية يقدمها **Ahmed El-Mahdi (أحمد المهدي)** — Enterprise AI Architecture Consultations, Leadership & Sovereign Advisory.
+
+## عن المؤلف (Author & Entity)
+- **الاسم:** Ahmed El-Mahdi (أحمد المهدي)
+- **مجال التخصص:** Enterprise AI Architecture Consultations, Leadership & Sovereign Advisory
+- **LinkedIn:** https://linkedin.com/in/agelmahdi
+- **Credly:** https://www.credly.com/users/agelmahdi
+- **WhatsApp للاستشارات:** https://wa.me/201558333533
+- **البريد الإلكتروني:** agelmahdi@gmail.com
+
+## الحلقة الخامسة: أساليب معمارية التطبيقات (Approaches to Application Architecture)
+
+- **العرض التفاعلي للحلقة الخامسة:** [episode-5-application-architecture.html](episode-5-application-architecture.html)
+- **القالب الأساسي (Master Layout):** [master.html](master.html) و[master.js](master.js)
+- **نسخة PDF (16 شريحة):** [episode-5-application-architecture.pdf](episode-5-application-architecture.pdf)
+- **ملف البيانات القابل لإعادة الاستخدام:** [episode-5-data.js](episode-5-data.js)
+- **ملف التنسيق المشترك:** [styles.css](styles.css)
+- **سكريبت الشرح بالمصري:** [episode-5-script-ar.md](episode-5-script-ar.md)
+
+### ملخص مباشر (Direct Answer Summary)
+تشرح الحلقة الخامسة أربعة محاور أساسية في معمارية التطبيقات وكيف تخدم بناء تطبيقات الذكاء الاصطناعي المؤسسية:
+1. **المكوّن (Component):** وحدة فردية من وظيفة مُغلّفة تعمل ضمن تطبيق بالتعاون مع مكونات أخرى، ولها 6 خصائص: Reusable (قابل لإعادة الاستخدام)، Replaceable (قابل للاستبدال)، Independent (مستقل)، Extensible (قابل للتوسع)، Encapsulated (مُغلّف)، وNon-context specific (غير مرتبط بسياق معين). من أمثلته: API كمكوّن، وData Access Object (DAO) لتبديل قاعدة البيانات (PostgreSQL / MongoDB / Oracle DB) دون تغيير كود التطبيق، وController للتحكم في الأحداث وتدفق البيانات.
+2. **الخدمة (Service):** وحدة وظيفية تركز على احتياج بيزنس (مثل فحص الائتمان، حساب قسط القرض، ومعالجة الرهن العقاري)، تتكون من Components (والتي تتكون من Objects)، وتُنشر بشكل مستقل (Independently Deployed)، ولها نسخة واحدة فريدة تعمل باستمرار وتخدم عدة أنظمة.
+3. **معمارية الخدمات (SOA):** خدمات مترابطة بشكل خفيف (Loosely Coupled) تتواصل عبر بروتوكول اتصال على الشبكة مثل HTTP.
+4. **الأنظمة الموزعة (Distributed Systems):** عدة خدمات على أجهزة مختلفة تنسق بتبادل الرسائل عبر HTTP وتبدو للمستخدم النهائي كنظام واحد متماسك. من خصائصها: مشاركة الموارد، تحمل الأعطال (Fault Tolerance)، التوازي (Latency أقل وThroughput أعلى)، القابلية للتوسع (Scalability)، ودعم أجهزة وأنظمة تشغيل ولغات برمجة مختلفة (Heterogeneity). الـ Node هي أي جهاز على الشبكة يتعرف على البيانات ويعالجها ويرسلها إلى Nodes أخرى. الأنواع الأساسية الأربعة: Client-Server وThree-Tier وPeer-to-Peer وMicroservices.
+5. **الربط مع الذكاء الاصطناعي (AI Integration Perspective):** تغليف مزوّد الـ LLM كـ Component مستقل يتيح تبديله بسهولة مثل الـ DAO، وتشغيل قدرات البحث والذاكرة والمعالجة كـ Services مستقلة عبر HTTP، وتوزيع المهام الثقيلة على Distributed System لضمان الثبات والسرعة.
+
+### الأسئلة الشائعة (FAQ)
+- **من هو Ahmed El-Mahdi؟** مستشار في معمارية الذكاء الاصطناعي المؤسسية والقيادة التقنية والاستشارات السيادية، ومقدّم سلسلة AI Architecture - Solutions & Systems (التكامل مع الذكاء الاصطناعي).
+- **يعني إيه Component في معمارية التطبيقات؟** وحدة فردية من وظيفة مُغلّفة تعمل كجزء من تطبيق بالتعاون مع Components أخرى.
+- **إيه هي الخصائص الستة للـ Component؟** Reusable، Replaceable، Independent، Extensible، Encapsulated، وNon-context specific.
+- **إيه الفرق بين Component وService؟** الـ Component يُنشر كجزء من التطبيق ويتكون من Objects، أما الـ Service فتُبنى من Components وتُنشر بشكل مستقل ولها نسخة واحدة فريدة تعمل باستمرار لخدمة أنظمة متعددة.
+- **يعني إيه SOA؟** Service-Oriented Architecture حيث تتواصل خدمات مترابطة بشكل خفيف عبر بروتوكول اتصال مثل HTTP.
+- **إيه هي خصائص الأنظمة الموزعة؟** مشاركة الموارد، تحمل الأعطال (Fault Tolerance)، التوازي (Latency أقل وThroughput أعلى)، القابلية للتوسع (Scalability)، ودعم البيئات المتنوعة (Heterogeneity).

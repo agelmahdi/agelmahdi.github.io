@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Layout | Ahmed El-Mahdi — AI Architecture - Solutions &amp; Systems</title>
+  <meta name="author" content="Ahmed El-Mahdi" />
+  <meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#080d1a" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+   
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnNotes" type="button" aria-pressed="false" title="سكريبت الشرح">
+        <span id="icoNotes" aria-hidden="true"></span>
+        <span class="btn-label" id="lblNotes">السكريبت</span>
+      </button>
+      <button class="icon-btn" id="btnOverview" type="button" title="كل الشرائح">
+        <span id="icoOverview" aria-hidden="true"></span>
+        <span class="btn-label" id="lblOverview">الفهرس</span>
+      </button>
+      <button class="icon-btn" id="btnFullscreen" type="button" title="ملء الشاشة">
+        <span id="icoFullscreen" aria-hidden="true"></span>
+      </button>
+    </div>
+     <div class="top-nav-left" dir="ltr">
+      <a href="../index.html?tab=chat" class="btn-nav-back" id="btnNavBackHome" aria-label="Return to Main Portfolio" title="Return to Main Portfolio">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </a>
+      <div class="brand-badge">
+        <div class="brand-author-container">
+          <a href="../index.html?tab=chat" class="brand-author-header" title="Return to Portfolio">
+            <img src="../profile.jpg" alt="Ahmed El-Mahdi" class="brand-author-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <span class="brand-author-avatar-fallback" aria-hidden="true" style="display:none;">AE</span>
+            <span class="brand-author-name">Ahmed El-Mahdi</span>
+            <span class="beta-badge" id="headerBetaBadge" onclick="window.handleBetaBadgeClick(event)" style="cursor: pointer;" title="Ahmed El-Mahdi AI Beta (Click 3x to unlock Deep Dive)">BETA</span>
+          </a>
+          <span class="brand-title">AI Architecture - Solutions &amp; Systems</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" id="progressBar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- منطقة محتوى الحلقة الفرعية (تُملأ ديناميكياً من ملف بيانات الحلقة أو عبر ?ep=) -->
+  <main class="stage">
+    <div class="deck" id="deck"></div>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer" aria-label="سكريبت الشرح">
+    <div class="notes-header">
+      <span class="notes-header-title"><span id="icoNotesHeader" aria-hidden="true"></span><span id="notesHeaderLabel">سكريبت الشرح</span> <span id="notesSlideNum">1</span></span>
+      <button type="button" class="icon-btn" id="btnCloseNotes" style="height:28px; padding:0 10px;">إغلاق</button>
+    </div>
+    <p class="notes-text" id="notesText"></p>
+  </aside>
+
+  <footer class="app-footer" id="mainAppFooter" dir="ltr">
+    <div class="footer-left">
+      <span class="footer-title">Let's Connect &amp; Build</span>
+      <span class="footer-subtitle">Enterprise AI Architecture Consultations, Leadership &amp; Sovereign Advisory.</span>
+    </div>
+    <nav class="slide-nav-bar" aria-label="التنقل بين الشرائح" dir="rtl">
+      <div class="nav-group">
+        <button type="button" class="nav-btn" id="btnPrev"></button>
+        <span class="slide-counter" id="slideCounter" dir="ltr">0 / 0</span>
+        <button type="button" class="nav-btn primary" id="btnNext"></button>
+      </div>
+    </nav>
+    <div class="footer-buttons">
+      <a href="https://linkedin.com/in/agelmahdi" target="_blank" rel="noopener noreferrer" class="footer-btn" id="footerLinkedIn" title="LinkedIn Profile" aria-label="LinkedIn">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://www.credly.com/users/agelmahdi" target="_blank" rel="noopener noreferrer" class="footer-btn" id="footerCredly" title="Credly Certifications" aria-label="Credly">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg>
+        <span>Credly</span>
+      </a>
+      <a href="https://wa.me/201558333533?text=Hi%20Ahmed%2C%20I%20would%20like%20to%20schedule%20a%20deep%20dive%20consultation%20for%20Advanced%20AI%20Architecture." target="_blank" rel="noopener noreferrer" class="footer-btn footer-btn-whatsapp" id="footerWhatsApp" title="Direct WhatsApp Consultation" aria-label="WhatsApp">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12.012 0C5.398 0 .04 5.352.04 11.96c0 2.104.543 4.154 1.58 5.944L0 24l6.196-1.62c1.73.94 3.708 1.44 5.804 1.44 6.616 0 11.96-5.352 11.96-11.96C24 5.352 18.64 0 12.012 0zm0 21.96c-1.87 0-3.708-.488-5.334-1.414l-.382-.224-3.666.96.974-3.564-.246-.39a9.882 9.882 0 01-1.516-5.368c0-5.452 4.436-9.89 9.89-9.89 5.452 0 9.89 4.438 9.89 9.89 0 5.452-4.438 9.89-9.89 9.89zm5.412-7.398c-.296-.148-1.758-.868-2.03-.966-.274-.098-.472-.148-.672.148-.198.298-.77 1.036-.944 1.234-.172.196-.346.222-.642.074-.296-.148-1.252-.462-2.386-1.472-.882-.788-1.478-1.76-1.652-2.056-.172-.296-.018-.456.13-.604.134-.132.296-.346.444-.518.148-.172.198-.296.296-.494.098-.198.05-.37-.024-.518-.074-.148-.672-1.62-.92-2.218-.242-.582-.488-.504-.672-.514-.174-.008-.372-.01-.57-.01-.198 0-.52.074-.792.37-.272.296-1.04 1.016-1.04 2.478 0 1.462 1.064 2.876 1.212 3.074.148.198 2.096 3.2 5.076 4.488.71.306 1.262.49 1.692.626.712.226 1.36.194 1.872.118.572-.086 1.758-.72 2.006-1.414.248-.692.248-1.284.172-1.414-.074-.12-.272-.196-.568-.344z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a href="mailto:agelmahdi@gmail.com" class="footer-btn" id="footerEmail" title="Send Email" aria-label="Email">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <span>Email</span>
+      </a>
+    </div>
+  </footer>
+
+  <dialog id="overviewDialog" aria-label="فهرس الشرائح">
+    <div class="dialog-head">
+      <h2 id="overviewHeading"></h2>
+      <button type="button" class="icon-btn" id="btnCloseOverview">إغلاق</button>
+    </div>
+    <div class="overview-tree" id="overviewGrid"></div>
+  </dialog>
+
+  <dialog id="quizDialog" aria-label="اختبار سريع">
+    <div class="dialog-head">
+      <h2 id="quizHeading"></h2>
+      <button type="button" class="icon-btn" id="btnCloseQuiz">إغلاق</button>
+    </div>
+    <div id="quizContainer"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+      <strong id="quizScore" style="color:var(--cyan);"></strong>
+      <button type="button" class="demo-btn secondary" id="btnResetQuiz"></button>
+    </div>
+  </dialog>
+
+  <script>
+    window.DECK_MASTER_CONFIG = {
+      defaultDataFile: 'episode-5-data.js',
+    };
+  </script>
+  <script src="master.js"></script>
+</body>
+</html>
