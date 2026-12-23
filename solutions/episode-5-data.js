@@ -359,7 +359,7 @@ window.DECK_DATA = {
       demo: {
         titleHtml: 'جرب بنفسك سحر الـ <span class="en">DAO</span> في تبديل الداتابيز',
         initialCaptionHtml: 'التطبيق بيكلم الـ <span class="en">DAO</span> بس حالياً الداتا رايحة لـ <span class="en">PostgreSQL</span>',
-        switchCaptionTemplate: 'اتبدّلت الداتابيز إلى <span class="en">{name}</span> وكود التطبيق ماعرفش ولا اتلمس',
+        switchCaptionTemplate: 'اتبدلت الداتابيز إلى <span class="en">{name}</span> وكود التطبيق ماعرفش ولا اتلمس',
         buttonLabel: 'بدّل الداتابيز الآن',
         appNode: { badge: 'App Layer', title: 'كود التطبيق', subtitle: 'لم يتغير سطر واحد' },
         middleNode: { badge: 'DAO Component', title: 'واجهة الداتا', subtitle: 'بتخبّي التفاصيل' },
@@ -377,16 +377,16 @@ window.DECK_DATA = {
       category: 'معمارية المكونات Components',
       categoryIcon: 'puzzle',
       title: 'معمارية المكونات CBA',
-      notes: 'لما تجمع الفكرة دي كلها على مستوى المشروع، بتطلع بحاجة اسمها Component-Based Architecture أو CBA. هي ببساطة إنك تفكّك تصميم السيستم بتاعك لـ Components منطقية مستقلة وارتباطها ببعض خفيف  بنقول عليها Loosely Coupled. وخد بالك: الـ CBA بتديك مستوى تجريد أعلى من الـ Object-Oriented Design التقليدي.',
+      notes: 'لما تجمع الفكرة دي كلها على مستوى المشروع، بتطلع بحاجة اسمها Component-Based Architecture أو CBA. هي ببساطة إنك تفكك تصميم السيستم بتاعك لـ Components منطقية مستقلة وارتباطها ببعض خفيف  بنقول عليها Loosely Coupled. وخد بالك: الـ CBA بتديك مستوى تجريد أعلى من الـ Object-Oriented Design التقليدي.',
       eyebrow: 'المعمارية الأولى',
       badge: 'Component-Based Architecture',
       headingHtml: 'المعمارية المبنية على المكونات <span class="en">CBA</span>',
       leadHtml: 'بدل ما تغرق في تفاصيل الكلاسات الصغيرة <span class="en">CBA</span> بتبص للسيستم من زاوية أوسع وأعلى',
       columns: 3,
       cards: [
-        { icon: 'compass', iconColor: '', titleHtml: 'تعرف <span class="en">Define</span>', textHtml: 'تفكّك التصميم لمكونات منطقية <span class="en">Logical Components</span> لكل واحد مسؤولية وحدود واضحة' },
+        { icon: 'compass', iconColor: '', titleHtml: 'تعرف <span class="en">Define</span>', textHtml: 'تفكك التصميم لمكونات منطقية <span class="en">Logical Components</span> لكل واحد مسؤولية وحدود واضحة' },
         { icon: 'workflow', iconColor: 'indigo', titleHtml: 'تركب <span class="en">Compose</span>', textHtml: 'تربط المكونات المستقلة دي ببعض بعلاقات خفيفة <span class="en">Loosely Coupled</span> من غير تشابك' },
-        { icon: 'play', iconColor: 'emerald', titleHtml: 'تنفذ <span class="en">Implement</span>', textHtml: 'تشتغل كلها مع بعض عشان تشكّل تطبيق كامل سهل التطوير والصيانة والاختبار' },
+        { icon: 'play', iconColor: 'emerald', titleHtml: 'تنفذ <span class="en">Implement</span>', textHtml: 'تشتغل كلها مع بعض عشان تشكل تطبيق كامل سهل التطوير والصيانة والاختبار' },
       ],
       bottomCompare: [
         { badge: 'Object-Oriented Design OOD', badgeColor: 'badge-amber', titleHtml: 'مستوى التفاصيل البرمجية', textHtml: 'بيركز على الـ <span class="en">Classes</span> والـ <span class="en">Objects</span> الفردية وإزاي كل كائن يتصرف ويورث من غيره جوه الكود' },
